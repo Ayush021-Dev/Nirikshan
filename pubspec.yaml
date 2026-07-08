@@ -1,0 +1,72 @@
+name: nirikshan
+description: "A new Flutter project."
+# The following line prevents the package from being accidentally published to
+# pub.dev using `flutter pub publish`. This is preferred for private packages.
+publish_to: 'none' # Remove this line if you wish to publish to pub.dev
+
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.12.2
+
+# Dependencies specify other packages that your package needs in order to work.
+dependencies:
+  flutter:
+    sdk: flutter
+
+  # The following adds the Cupertino Icons font to your application.
+  cupertino_icons: ^1.0.8
+
+  # ---- Added for Nirikshan (officer app) -----------------------------------
+  # NOTE: chosen for mutual compatibility as of my training data (through
+  # Jan 2026). Your SDK constraint (^3.12.2) is newer than what I have solid
+  # knowledge of, so please run `flutter pub get` and bump any of these that
+  # `pub` flags, rather than treating the numbers below as final.
+
+  # Backend
+  supabase_flutter: ^2.8.0
+
+  # Location & device
+  geolocator: ^13.0.2
+  permission_handler: ^11.3.1
+  battery_plus: ^6.2.1
+
+  # Navigation
+  go_router: ^14.6.2
+
+  # State management — flutter_riverpod (confirmed over provider, since this
+  # pitch may go on to real deployment)
+  flutter_riverpod: ^2.6.1
+
+  # Maps (zone + trail rendering, no API key needed)
+  flutter_map: ^7.0.2
+  latlong2: ^0.9.1
+
+  # Formatting
+  intl: ^0.19.0
+
+  # Env/config — keeps Supabase URL/anon key out of hardcoded source
+  flutter_dotenv: ^5.2.1
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+
+  # The "flutter_lints" package below contains a set of recommended lints to
+  # encourage good coding practices.
+  flutter_lints: ^6.0.0
+
+# For information on the generic Dart part of this file, see the
+# following page: https://dart.dev/tools/pub/pubspec
+
+# The following section is specific to Flutter packages.
+flutter:
+
+  # The following line ensures that the Material Icons font is
+  # included with your application, so that you can use the icons in
+  # the material Icons class.
+  uses-material-design: true
+
+  # ---- Added for Nirikshan: .env must load as an asset for flutter_dotenv --
+  assets:
+    - .env
